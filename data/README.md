@@ -1,36 +1,5 @@
 To demonstrate ALGen's data generation capabilities and support reproducible experimentation, four sample datasets (ALGen_real_network_18000.csv, ALGen_real_web_18000.csv, ALGen_synthetic_network_18000.csv, and ALGen_synthetic_web_18000.csv) were generated, covering the combinations of two security domains (network and web) and two generation modes (real and synthetic). Specifically, the datasets are referred to as real network dataset ($D_{RN}$), synthetic network dataset ($D_{SN}$), real web dataset ($D_{RW}$), and synthetic web dataset ($D_{SW}$).
 
-Each dataset contains 18,000 labeled event records, consisting of 9,000 benign events and 9,000 attack events. The attack events are evenly distributed across six supported attack types, with 1,500 records per attack type. Consequently, each dataset contains seven event classes, including the benign class. Table~\ref{tab:sample_generated_datasets} summarizes the four datasets.
+Each dataset contains 18,000 labeled event records, consisting of 9,000 benign events and 9,000 attack events. The attack events are evenly distributed across six supported attack types, with 1,500 records per attack type. Consequently, each dataset contains seven event classes, including the benign class. For more details on how these datasets are generated, you are recommended to read Subsection 5.2 **Sample Generated Datasets** in the paper.
 
-\begin{table}[htbp]
-\centering
-\caption{Overview of the four sample datasets generated using ALGen.}
-\label{tab:sample_generated_datasets}
-\resizebox{\linewidth}{!}{%
-\scriptsize
-\begin{tabular}{lcccccccccccccc}
-\hline
-\textbf{Dataset} &
-\textbf{Mode} &
-\textbf{Benign} &
-\textbf{HULK} &
-\shortstack{\textbf{UDP}\\\textbf{Flood}} &
-\shortstack{\textbf{SYN}\\\textbf{Flood}} &
-\textbf{Slowloris} &
-\shortstack{\textbf{Nmap}\\\textbf{SYN}} &
-\shortstack{\textbf{Nmap}\\\textbf{NULL}} &
-\shortstack{\textbf{Command}\\\textbf{Injection}} &
-\shortstack{\textbf{SQL}\\\textbf{Injection}} &
-\shortstack{\textbf{Blind SQL}\\\textbf{Injection}} &
-\shortstack{\textbf{DOM-based}\\\textbf{XSS}} &
-\shortstack{\textbf{Reflected}\\\textbf{XSS}} &
-\shortstack{\textbf{Stored}\\\textbf{XSS}} \\
-\hline
-Real-Network ($D_{RN}$)      & Real      & 9,000 & 1,500 & 1,500 & 1,500 & 1,500 & 1,500 & 1,500 & 0     & 0     & 0     & 0     & 0     & 0 \\
-Synthetic-Network ($D_{SN}$) & Synthetic & 9,000 & 1,500 & 1,500 & 1,500 & 1,500 & 1,500 & 1,500 & 0     & 0     & 0     & 0     & 0     & 0 \\
-Real-Web ($D_{RW}$)         & Real      & 9,000 & 0     & 0     & 0     & 0     & 0     & 0     & 1,500 & 1,500 & 1,500 & 1,500 & 1,500 & 1,500 \\
-Synthetic-Web ($D_{SW}$)    & Synthetic & 9,000 & 0     & 0     & 0     & 0     & 0     & 0     & 1,500 & 1,500 & 1,500 & 1,500 & 1,500 & 1,500 \\
-\hline
-\end{tabular}%
-}
-\end{table}
+To investigate whether the models trained on ALGen-generated events can generalize to security events collected in a different experimental environment, we prepared a subset of DataSense IIoT~\cite{firouzi2025datasense} to be used in the experimental evaluation. DataSense IIoT~\cite{firouzi2025datasense} is a publicly available security benchmark dataset developed by the Canadian Institute for Cybersecurity (CIC) to support attack analysis and intrusion detection research in industrial Internet of Things environments. Note that ALGen and DataSense IIoT do not support identical sets of attack types. For network events, five of the six attack types supported by ALGen are represented by corresponding categories in DataSense IIoT, namely HULK, UDP Flood, SYN Flood, Slowloris, and Nmap SYN. For web events, four of the six attack types supported by ALGen are available in DataSense IIoT, namely Command Injection, SQL Injection, Blind SQL Injection, and Reflected XSS. So, the processed data are provided into two files: _DataSenseIIoT_Network_ALGen_format_3600.csv_ and _DataSenseIIoT_Web_ALGen_format_3230.csv_. DataSenseIIoT_Network_ALGen_format_3600.csv contains 3,600 records, comprising 1,800 benign events and 360 events for each of the five corresponding network attack categories. DataSenseIIoT_Web_ALGen_format_3230.csv contains 3,230 records, comprising 1,615 benign events and 1,615 attack events distributed across the four web attack categories. For more details on how these datasets are processed, you are recommended to read Subsubsection 6.3.1 **Evaluation Methodology** in the paper.
