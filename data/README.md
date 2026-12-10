@@ -1,1 +1,1 @@
-
+To demonstrate ALGen's data generation capabilities and support reproducible experimentation, four sample datasets (ALGen_real_network_18000.csv, ALGen_real_web_18000.csv, ALGen_synthetic_network_18000.csv, and ALGen_synthetic_web_18000.csv) were generated, covering the combinations of two security domains (network and web) and two generation modes (real and synthetic). Specifically, the datasets are referred to as real network dataset ($D_{RN}$), synthetic network dataset ($D_{SN}$), real web dataset ($D_{RW}$), and synthetic web dataset ($D_{SW}$).
